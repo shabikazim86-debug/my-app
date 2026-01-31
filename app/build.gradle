@@ -1,0 +1,60 @@
+plugins {
+    id 'com.android.application'
+// Or remove if your project is Java-only
+}
+
+android {
+    namespace 'com.example.myyoutube' // Ensure this matches your package name
+    compileSdk 34 // Or your desired compile SDK version
+
+    defaultConfig {
+        applicationId "com.example.myyoutube" // Ensure this matches your package name
+        minSdk 21 // Or your desired minimum SDK version
+        targetSdk 34 // Or your desired target SDK version
+        versionCode 1
+        versionName "1.0"
+
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false // Or true for production, with appropriate ProGuard rules
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+        debug {
+            // Debug specific configurations if needed
+        }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8 // Or higher, like VERSION_17 for Java 17
+        targetCompatibility JavaVersion.VERSION_1_8 // Or higher
+    }
+    // If you're using Kotlin (based on the plugin)
+
+    }
+    // If you are using ViewBinding (optional, but recommended for safer view access)
+    // buildFeatures {
+    //     viewBinding true
+    // }
+
+
+dependencies {
+
+    implementation 'androidx.core:core-ktx:1.12.0' // For Kotlin, if using. Use androidx.core:core for Java-only
+    implementation 'androidx.appcompat:appcompat:1.6.1'
+    implementation libs.material.v1110 // For Material Design components
+    implementation 'androidx.constraintlayout:constraintlayout:2.1.4' // If you use ConstraintLayout in activity_main.xml
+
+    // WebView itself is part of the Android framework, no separate dependency needed for its basic use.
+
+    // For the org.jspecify.annotations.NonNull (if it's directly used and not transitive)
+    // You might not need this if it's a transitive dependency from another library.
+    // Check if it's causing issues or if your project truly needs it directly.
+    // If you added it manually, it might look like this:
+    // implementation 'org.jspecify:jspecify:0.2.0' // Example version, check for the correct one if needed
+
+    testImplementation 'junit:junit:4.13.2'
+    androidTestImplementation 'androidx.test.ext:junit:1.1.5'
+    androidTestImplementation 'androidx.test.espresso:espresso-core:3.5.1'
+}
